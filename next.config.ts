@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // The old WordPress placeholder page
   async redirects() {
-    return [{ source: "/hello-world", destination: "/", permanent: true }];
+    return [
+      { source: "/hello-world", destination: "/", permanent: true },
+      // Family renamed Corporate Gifting -> Brand Experience (2026-11-28); keep old links working.
+      { source: "/solutions/corporate-gifting", destination: "/solutions/brand-experience", permanent: true },
+    ];
   },
   turbopack: {
     rules: {

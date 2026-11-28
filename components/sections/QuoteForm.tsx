@@ -9,8 +9,9 @@ import { solutions } from "@/content/solutions";
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"name" | "company" | "phone" | "email", string>>;
 
+// Filled inputs (Benzai10 contact form): panel grey, no visible border until focus or error.
 const field =
-  "mt-2 block w-full rounded-input border-2 border-ink bg-white px-4 py-3 text-[17px] text-ink placeholder:text-grey outline-offset-2";
+  "mt-2 block w-full rounded-input border-2 border-transparent bg-panel px-4 py-3.5 text-[17px] font-normal text-ink placeholder:text-grey outline-none transition-colors duration-300 focus-visible:border-ink aria-[invalid=true]:border-orange";
 
 // Quote form. Netlify Forms: the form is declared in public/__forms.html (so Netlify detects it at build time)
 // and posted there as urlencoded data. Leads go to the inbox set in the Netlify dashboard (site.leadsInbox is the
@@ -89,28 +90,28 @@ export function QuoteForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <div className="grid gap-6 md:grid-cols-2">
-        <label className="block text-[15px] font-semibold text-ink">
+        <label className="block text-[15px] font-medium text-ink">
           Name
-          <input name="name" autoComplete="name" required className={field} {...aria("name")} />
+          <input name="name" placeholder="Enter your name" autoComplete="name" required className={field} {...aria("name")} />
           {err("name")}
         </label>
-        <label className="block text-[15px] font-semibold text-ink">
+        <label className="block text-[15px] font-medium text-ink">
           Company
-          <input name="company" autoComplete="organization" required className={field} {...aria("company")} />
+          <input name="company" placeholder="Enter your company" autoComplete="organization" required className={field} {...aria("company")} />
           {err("company")}
         </label>
-        <label className="block text-[15px] font-semibold text-ink">
+        <label className="block text-[15px] font-medium text-ink">
           Phone
-          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required className={field} {...aria("phone")} />
+          <input name="phone" placeholder="Enter your phone" type="tel" autoComplete="tel" inputMode="tel" required className={field} {...aria("phone")} />
           {err("phone")}
         </label>
-        <label className="block text-[15px] font-semibold text-ink">
+        <label className="block text-[15px] font-medium text-ink">
           Email
-          <input name="email" type="email" autoComplete="email" required className={field} {...aria("email")} />
+          <input name="email" placeholder="Enter your email" type="email" autoComplete="email" required className={field} {...aria("email")} />
           {err("email")}
         </label>
       </div>
-      <label className="block text-[15px] font-semibold text-ink">
+      <label className="block text-[15px] font-medium text-ink">
         What do you need?
         <select ref={familyRef} name="family" defaultValue="" className={field}>
           <option value="">Not sure yet</option>
@@ -121,7 +122,7 @@ export function QuoteForm() {
           ))}
         </select>
       </label>
-      <label className="block text-[15px] font-semibold text-ink">
+      <label className="block text-[15px] font-medium text-ink">
         Message
         <textarea name="message" rows={5} className={field} placeholder="Occasion, quantity, timeline: whatever you know so far." />
       </label>
