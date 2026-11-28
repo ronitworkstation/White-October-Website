@@ -43,7 +43,7 @@ export function Hero() {
           <span className="md:block">{hero.headline.lineOne} </span>
           <span className="md:block">
             {hero.headline.lineTwo}{" "}
-            <span className="whitespace-nowrap font-bold text-orange-ink">{hero.headline.accent}</span>
+            <span className="whitespace-nowrap font-bold text-orange">{hero.headline.accent}</span>
           </span>
         </SplitReveal>
         <p data-hero-sub className="hero-rise-late mx-auto mt-4 max-w-[34ch] text-[17px] leading-snug text-grey-ink md:mt-5 md:text-[21px]">

@@ -10,11 +10,7 @@
    The default Tailwind palette is wiped, so only brand colours exist as utilities (palette lock). */
 @theme {
   --color-*: initial;
-  --color-orange: #ff7200;
-  --color-orange-ink: #e86a00;
-  --color-orange-1: #ffc08f;
-  --color-orange-2: #ffa25a;
-  --color-orange-3: #e0761f;
+  --color-orange: #ff7200; /* the logo orange (source logo PDFs): the only orange on the site */
   --color-black: #0e0e0e;
   --color-ink: #111111;
   --color-white: #ffffff;

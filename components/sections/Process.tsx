@@ -64,7 +64,7 @@ export function Process() {
               data-step
               className="grid gap-3 border-t-2 border-ink pt-5 md:grid-cols-[120px_1fr] md:gap-8 lg:full-motion:[grid-area:1/1] lg:full-motion:border-t-0 lg:full-motion:pt-0"
             >
-              <span aria-hidden className="font-display text-[56px] font-bold leading-none text-orange-ink md:text-[96px] lg:full-motion:text-[160px]">
+              <span aria-hidden className="font-display text-[56px] font-bold leading-none text-orange md:text-[96px] lg:full-motion:text-[160px]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>

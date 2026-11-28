@@ -77,7 +77,7 @@ export function Faq() {
                         size={20}
                         weight="bold"
                         aria-hidden
-                        className={`shrink-0 transition-transform duration-300 ${open ? "rotate-45 text-orange-ink" : ""}`}
+                        className={`shrink-0 transition-transform duration-300 ${open ? "rotate-45 text-orange" : ""}`}
                       />
                     </button>
                   </h3>

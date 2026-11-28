@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -7,7 +8,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { SectionMotion } from "@/components/motion/SectionMotion";
 import { Reveal } from "@/components/motion/Reveal";
-import { Plinth } from "@/components/ui/Plinth";
 import { site } from "@/content/site";
 import { solutions } from "@/content/solutions";
 
@@ -57,15 +57,28 @@ async function SolutionContent({ params }: { params: PageProps<"/solutions/[slug
       </section>
 
       <section aria-label={`${s.titleBold} ${s.titleRest} items`} className="container-site pb-24 md:pb-32">
-        <Reveal as="ul" stagger className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-3">
+        {/* Each item is a subgrid row-span of 3 (photo, title, line), so titles and lines start at the same
+            height across a row even when a title wraps to two lines. Photos are 4:5 and fill the tile. */}
+        <Reveal as="ul" stagger className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-14 lg:grid-cols-3">
           {s.items.map((it, i) => (
-            <li key={it.name}>
-              {it.image && <Plinth src={it.image} alt={it.name} priority={i < 2} />}
-              <h2 className="mt-4 text-[20px] leading-tight text-ink md:text-[24px]">
+            <li key={it.name} className="row-span-3 grid grid-rows-subgrid gap-y-0">
+              {it.image && (
+                <div className="relative aspect-[4/5] overflow-hidden rounded-tile bg-panel">
+                  <Image
+                    src={it.image}
+                    alt={it.name}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 50vw"
+                    priority={i < 2}
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <h2 className="mt-4 self-start text-[20px] leading-tight text-ink md:text-[24px]">
                 <span className="font-bold">{it.name.split(" ").slice(0, it.boldWords ?? 1).join(" ")}</span>{" "}
                 <span className="font-light">{it.name.split(" ").slice(it.boldWords ?? 1).join(" ")}</span>
               </h2>
-              <p className="mt-2 max-w-[34ch] text-[15px] leading-snug text-grey-ink md:text-[17px]">{it.line}</p>
+              <p className="mt-2 max-w-[34ch] self-start text-[15px] leading-snug text-grey-ink md:text-[17px]">{it.line}</p>
             </li>
           ))}
         </Reveal>
