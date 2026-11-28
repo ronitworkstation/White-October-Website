@@ -31,6 +31,7 @@ export const site = {
 
   nav: [
     { label: "Solutions", href: "/#solutions", hasMenu: true },
+    { label: "Why Us", href: "/why-us" },
     { label: "Process", href: "/#process" },
     { label: "Experience Centre", href: "/#experience" },
     { label: "FAQ", href: "/#faq" },
@@ -112,6 +113,22 @@ export const site = {
       { q: "Do you provide GST invoices?", a: "" },
       { q: "How do you customise products?", a: "" },
     ] as { q: string; a: string }[],
+  },
+
+  // "What Sets Us Apart" page (/why-us). Copy from the company profile p3, British spelling to match the site.
+  apart: {
+    label: "Why White October",
+    title: { light: "What Sets Us", accent: "Apart" },
+    intro:
+      "Creating memorable experiences takes more than great products. It takes thoughtful planning, creative execution, and a partner you can trust from concept to delivery.",
+    points: [
+      { icon: "gift", title: "End to End", line: "Brand experience solutions" },
+      { icon: "gear", title: "Complete", line: "Customisation capabilities" },
+      { icon: "seal", title: "Premium", line: "Quality products" },
+      { icon: "handshake", title: "Trusted By", line: "Leading brands" },
+      { icon: "bulb", title: "Personalised", line: "Consultation" },
+      { icon: "truck", title: "Reliable", line: "Pan India delivery" },
+    ],
   },
 
   footer: {
