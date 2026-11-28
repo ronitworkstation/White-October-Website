@@ -54,12 +54,12 @@ export default function WhyUsPage() {
             {points.map((p) => {
               const PointIcon = icons[p.icon];
               return (
-                <li key={p.title} className="flex items-center gap-5 rounded-card border-2 border-ink bg-white p-6 md:p-8">
+                <li key={p.title} className="flex items-center gap-5 rounded-card border-2 border-ink bg-white p-6 md:p-8 xl:gap-4 xl:p-6 2xl:p-8">
                   <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-panel text-orange md:size-16">
                     <PointIcon size={30} weight="regular" />
                   </span>
                   <span>
-                    <span className="block text-[22px] font-bold uppercase leading-none tracking-[0.01em] text-ink md:text-[28px]">{p.title}</span>
+                    <span className="block text-[22px] font-bold uppercase leading-none tracking-[0.01em] text-ink md:text-[28px] xl:text-[22px] 2xl:text-[26px]">{p.title}</span>
                     <span className="mt-2 block text-[16px] leading-snug text-grey-ink md:text-[18px]">{p.line}</span>
                   </span>
                 </li>

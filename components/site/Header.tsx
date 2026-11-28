@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CaretDown, List, X } from "@phosphor-icons/react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { NavTabsIndicators, useNavTabs } from "@/components/ui/NavTabs";
 import { site, whatsappHref } from "@/content/site";
 import { solutions } from "@/content/solutions";
 
@@ -40,6 +41,34 @@ export function Header() {
     setMenuOpen(false); // eslint-disable-line react-hooks/set-state-in-effect
     setSolOpen(false);
   }, [pathname]);
+
+  // Which nav item is "current" (orange underline): the page you are on, or on the home page the section in
+  // the middle of the screen. Nothing on the hero.
+  const [section, setSection] = useState<string | null>(null);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const ids = site.nav.map((n) => n.href.split("#")[1]).filter(Boolean) as string[];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setSection(e.target.id);
+          else setSection((cur) => (cur === e.target.id ? null : cur));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+  const activeKey =
+    site.nav.find((n) =>
+      n.href.startsWith("/#")
+        ? pathname === "/" && section === n.href.slice(2)
+        : pathname === n.href || ("hasMenu" in n && pathname.startsWith("/solutions/")),
+    )?.label ?? (pathname.startsWith("/solutions/") ? "Solutions" : null);
+  const navRef = useRef<HTMLUListElement>(null);
+  const tabs = useNavTabs(navRef, activeKey);
 
   // A reload can restore the page mid-scroll before Lenis emits anything: start from the real position.
   useEffect(() => {
@@ -96,7 +125,8 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul ref={navRef} className="relative flex items-center gap-1">
+              <NavTabsIndicators {...tabs} />
               {site.nav.map((item) =>
                 "hasMenu" in item && item.hasMenu ? (
                   <li key={item.label} className="relative" ref={solRef} onMouseLeave={() => setSolOpen(false)}>
@@ -107,7 +137,9 @@ export function Header() {
                       // Mouse: hover already opened it, so a click keeps it open. Keyboard (detail 0): toggle.
                       onClick={(e) => setSolOpen((v) => (e.detail === 0 ? !v : true))}
                       onMouseEnter={() => setSolOpen(true)}
-                      className="flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-panel"
+                      data-nav-tab={item.label}
+                      aria-current={activeKey === item.label ? (pathname === "/" ? "location" : "page") : undefined}
+                      className="relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium text-ink"
                     >
                       {item.label}
                       <CaretDown
@@ -153,7 +185,9 @@ export function Header() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-panel"
+                      data-nav-tab={item.label}
+                      aria-current={activeKey === item.label ? (pathname === "/" ? "location" : "page") : undefined}
+                      className="relative block rounded-full px-4 py-2 text-[15px] font-medium text-ink"
                     >
                       {item.label}
                     </Link>
